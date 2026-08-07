@@ -1,0 +1,6 @@
+{
+  "name": "AimoWear",
+  "description": "High-end luxury minimalist streetwear and custom apparel e-commerce store with multi-currency, bilingual (EN/AR), customizer studio, order tracking, and inventory management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
