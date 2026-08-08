@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Heart, RotateCcw, Eye, Bell } from "lucide-react";
+import { Heart, RotateCcw, Eye, Bell, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";
 import { useWishlist } from "@/lib/wishlist";
+import { useReviews } from "@/lib/reviews";
 import { isProductCompletelyOutOfStock } from "@/lib/cart";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { PriceRangeSlider } from "@/components/site/PriceRangeSlider";
@@ -13,15 +14,15 @@ import { RestockModal } from "@/components/site/RestockModal";
 import type { Product } from "@/lib/products";
 
 // Default luxury streetwear placeholders if no items are passed
-const tee = "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80";
-const hoodie = "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80";
-const sweat = "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80";
+const tee = "/images/garment_rack_tees.jpg";
+const hoodie = "/images/hoodie_halo_model.jpg";
+const sweat = "/images/burgundy_hoodie_texture.jpg";
 const pant = "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=800&q=80";
 const cap = "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80";
-const catTees = "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&q=80";
-const catHoodies = "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=800&q=80";
-const catOuter = "https://images.unsplash.com/photo-1544441893-675973e31985?w=800&q=80";
-const heroModel = "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80";
+const catTees = "/images/garment_rack_tees.jpg";
+const catHoodies = "/images/hoodie_halo_model.jpg";
+const catOuter = "/images/hero_model_coat.jpg";
+const heroModel = "/images/hero_model_coat.jpg";
 
 const LUXURY_STREETWEAR_PLACEHOLDERS: Product[] = [
   {
@@ -154,6 +155,7 @@ export function ProductGrid({
   const { lang } = useI18n();
   const { formatCurrency } = useCurrency();
   const { isWishlisted, toggle } = useWishlist();
+  const { forProduct } = useReviews();
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [restockProduct, setRestockProduct] = useState<Product | null>(null);
@@ -257,6 +259,16 @@ export function ProductGrid({
           {displayItems.map((p, idx) => {
             const wishlisted = isWishlisted(p.id);
             const outOfStock = isProductCompletelyOutOfStock(p);
+            const userReviews = forProduct(p.id);
+            const totalReviewCount = (p.reviewCount || 0) + userReviews.length;
+            const baseRatingSum = (p.rating || 5) * (p.reviewCount || 0);
+            const userRatingSum = userReviews.reduce((acc, r) => acc + r.rating, 0);
+            const avgRatingNum =
+              totalReviewCount > 0
+                ? (baseRatingSum + userRatingSum) / totalReviewCount
+                : p.rating || 5.0;
+            const avgRatingFormatted = avgRatingNum.toFixed(1);
+
             const secondaryImg =
               p.secondaryImage ||
               (p.category === "tees"
@@ -422,8 +434,8 @@ export function ProductGrid({
                 </div>
 
                 <div className="mt-3 flex justify-between items-start gap-2">
-                  <div>
-                    <h3 className="text-sm font-medium tracking-tight text-foreground group-hover:text-primary transition-colors">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-sm font-medium tracking-tight text-foreground group-hover:text-primary transition-colors truncate">
                       {p.name[lang] || p.name.en}
                     </h3>
                     {p.fabric && (
@@ -431,6 +443,35 @@ export function ProductGrid({
                         {p.fabric[lang] || p.fabric.en}
                       </p>
                     )}
+
+                    {/* Star Rating & Social Proof */}
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      <div className="flex items-center gap-0.5 text-amber-400">
+                        {Array.from({ length: 5 }).map((_, i) => {
+                          const starValue = i + 1;
+                          const isFull = avgRatingNum >= starValue;
+                          const isHalf = !isFull && avgRatingNum >= starValue - 0.5;
+                          return (
+                            <Star
+                              key={i}
+                              className={`w-3 h-3 ${
+                                isFull
+                                  ? "fill-amber-400 text-amber-400"
+                                  : isHalf
+                                    ? "fill-amber-400/50 text-amber-400"
+                                    : "text-muted-foreground/30 fill-none"
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
+                      <span className="font-mono text-[11px] font-bold text-foreground">
+                        {avgRatingFormatted}
+                      </span>
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        ({totalReviewCount})
+                      </span>
+                    </div>
                   </div>
                   <span className="text-primary text-sm font-semibold shrink-0">
                     {formatCurrency(p.price)}

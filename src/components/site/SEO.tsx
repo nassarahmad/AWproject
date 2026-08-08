@@ -6,6 +6,7 @@ export function generateOrganizationSchema() {
     "@type": "Organization",
     name: "AimoWear Studio",
     url: SITE_URL,
+    logo: `${SITE_URL}/aw-icon.png`,
   };
 }
 

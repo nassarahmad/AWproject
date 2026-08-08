@@ -10,36 +10,47 @@ export const Route = createFileRoute("/lookbook")({
 const LOOKBOOK_ITEMS = [
   {
     id: "look-1",
-    title: "Editorial Noir Heavyweight Tee",
+    title: "Editorial Industrial Studio Tees",
     season: "Autumn / Winter 2026",
     code: "AW-LOOK-01",
-    image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1000&q=80",
+    image: "/images/garment_rack_tees.jpg",
     fabric: "300 GSM Organic Combed Cotton",
-    tag: "Signature Cut",
+    tag: "Studio Rack Curation",
     description:
-      "Relaxed drop-shoulder silhouette featuring subtle micro-grain texture and high-density chest branding.",
+      "Relaxed drop-shoulder silhouette featuring rich earth-toned palettes and high-density cotton structure.",
   },
   {
     id: "look-2",
-    title: "Couture Overhead French Terry Hoodie",
+    title: "Couture Halo Streetwear Hoodie",
     season: "Autumn / Winter 2026",
     code: "AW-LOOK-02",
-    image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=1000&q=80",
+    image: "/images/hoodie_halo_model.jpg",
     fabric: "480 GSM Heavyweight Terry",
-    tag: "Limited Release",
+    tag: "Signature Silhouette",
     description:
-      "Architectural hood volume with double-lined structure, ribbed cuffs, and matte dark eyelets.",
+      "Architectural hood volume with double-lined structure, photographed under studio halo lighting.",
   },
   {
     id: "look-3",
-    title: "Atelier Minimalist Tapered Trouser",
+    title: "Architect Overcoat in Golden Hour",
     season: "Permanent Collection",
     code: "AW-LOOK-03",
-    image: "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=1000&q=80",
-    fabric: "Cotton-Tencel Luxury Blend",
-    tag: "Core Essential",
+    image: "/images/hero_model_coat.jpg",
+    fabric: "Wool-Blend Couture Outerwear",
+    tag: "Statement Piece",
     description:
-      "Clean pleats with custom elasticated waist, hidden side zip pockets, and crisp ankle drape.",
+      "Long double-breasted overcoat with crisp lapels, styled against modern architectural backdrops.",
+  },
+  {
+    id: "look-4",
+    title: "Deep Burgundy Heavyweight Texture",
+    season: "Autumn / Winter 2026",
+    code: "AW-LOOK-04",
+    image: "/images/burgundy_hoodie_texture.jpg",
+    fabric: "420 GSM Brushed French Terry",
+    tag: "Textile Close-Up",
+    description:
+      "Intricate weave close-up showcasing the rich maroon dye depth and premium drawstring hardware.",
   },
 ];
 

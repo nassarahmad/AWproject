@@ -1,8 +1,8 @@
 import type { Order } from "@/lib/cart";
 
-const tee = "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80";
-const hoodie = "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80";
-const sweat = "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80";
+const tee = "/images/garment_rack_tees.jpg";
+const hoodie = "/images/hoodie_halo_model.jpg";
+const sweat = "/images/burgundy_hoodie_texture.jpg";
 const pant = "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=800&q=80";
 
 export const MOCK_PAST_ORDERS: Order[] = [

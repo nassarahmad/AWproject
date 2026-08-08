@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProductGrid } from "@/components/site/ProductGrid";
 
-const heroModel = "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80";
-const catTees = "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&q=80";
-const catHoodies = "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=800&q=80";
-const catOuter = "https://images.unsplash.com/photo-1544441893-675973e31985?w=800&q=80";
-const mockupTee = "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&q=80";
+const heroModel = "/images/hero_model_aimowear.jpg";
+const catTees = "/images/garment_rack_tees.jpg";
+const catHoodies = "/images/hoodie_halo_model.jpg";
+const catOuter = "/images/hero_model_coat.jpg";
+const mockupTee = "/images/garment_rack_tees.jpg";
 import { PRODUCTS } from "@/lib/products";
 import { useI18n } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";

@@ -1,16 +1,14 @@
-const tee = "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80";
-const hoodie = "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80";
-const sweat = "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80";
+const tee = "/images/garment_rack_tees.jpg";
+const hoodie = "/images/hoodie_halo_model.jpg";
+const sweat = "/images/burgundy_hoodie_texture.jpg";
 const pant = "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=800&q=80";
 const cap = "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80";
-const catTees = "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&q=80";
-const catHoodies = "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=800&q=80";
-const catOuter = "https://images.unsplash.com/photo-1544441893-675973e31985?w=800&q=80";
-const heroModel = "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80";
-export const mockupTeeBlack =
-  "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&q=80";
-export const mockupTeeWhite =
-  "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80";
+const catTees = "/images/garment_rack_tees.jpg";
+const catHoodies = "/images/hoodie_halo_model.jpg";
+const catOuter = "/images/hero_model_coat.jpg";
+const heroModel = "/images/hero_model_aimowear.jpg";
+export const mockupTeeBlack = "/images/garment_rack_tees.jpg";
+export const mockupTeeWhite = "/images/garment_rack_tees.jpg";
 import { getProductsFromSupabase } from "./supabase";
 
 export type Category = "tees" | "hoodies" | "outer" | "pants" | "acc";

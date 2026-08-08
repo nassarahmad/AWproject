@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";
 import { useCart, getEffectiveStock } from "@/lib/cart";
 import { useWishlist } from "@/lib/wishlist";
+import { useReviews } from "@/lib/reviews";
 import { RestockModal } from "@/components/site/RestockModal";
 import type { Product } from "@/lib/products";
 
@@ -20,6 +21,17 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
   const { formatCurrency } = useCurrency();
   const { add } = useCart();
   const { isWishlisted, toggle } = useWishlist();
+  const { forProduct } = useReviews();
+
+  const userReviews = product ? forProduct(product.id) : [];
+  const totalReviewCount = (product?.reviewCount || 0) + userReviews.length;
+  const baseRatingSum = (product?.rating || 5) * (product?.reviewCount || 0);
+  const userRatingSum = userReviews.reduce((acc, r) => acc + r.rating, 0);
+  const avgRatingNum =
+    totalReviewCount > 0
+      ? (baseRatingSum + userRatingSum) / totalReviewCount
+      : product?.rating || 5.0;
+  const avgRatingFormatted = avgRatingNum.toFixed(1);
 
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
@@ -249,10 +261,28 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                   {/* Rating & Fast Tag */}
                   <div className="flex items-center justify-between text-xs font-mono">
                     <div className="flex items-center gap-1.5 text-amber-400">
-                      <Star className="w-3.5 h-3.5 fill-amber-400" />
-                      <span className="font-bold">{product.rating}</span>
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => {
+                          const starValue = i + 1;
+                          const isFull = avgRatingNum >= starValue;
+                          const isHalf = !isFull && avgRatingNum >= starValue - 0.5;
+                          return (
+                            <Star
+                              key={i}
+                              className={`w-3.5 h-3.5 ${
+                                isFull
+                                  ? "fill-amber-400 text-amber-400"
+                                  : isHalf
+                                    ? "fill-amber-400/50 text-amber-400"
+                                    : "text-muted-foreground/30 fill-none"
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
+                      <span className="font-bold text-foreground">{avgRatingFormatted}</span>
                       <span className="text-muted-foreground text-[10px]">
-                        ({product.reviewCount} {t("product.reviews") || "reviews"})
+                        ({totalReviewCount} {t("product.reviews") || "reviews"})
                       </span>
                     </div>
                     <div className="flex items-center gap-1 text-[10px] text-primary uppercase tracking-widest font-bold">
