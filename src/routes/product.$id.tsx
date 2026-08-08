@@ -225,7 +225,7 @@ function ProductPage() {
           }}
         >
           <img
-            src={product.image}
+            src={product.image || undefined}
             alt={product.name.en}
             style={{
               transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,

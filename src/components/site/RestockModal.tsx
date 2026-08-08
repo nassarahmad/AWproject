@@ -172,7 +172,11 @@ export function RestockModal({ product, selectedSize, isOpen, onClose }: Restock
               {/* Product Info Card */}
               <div className="flex gap-3.5 p-3 bg-background/70 border border-border/40 rounded-xs items-center">
                 <div className="w-16 aspect-[3/4] bg-surface overflow-hidden shrink-0 border border-border/30 rounded-xs">
-                  <img src={product.image} alt={name} className="w-full h-full object-cover" />
+                  <img
+                    src={product.image || undefined}
+                    alt={name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="space-y-1 min-w-0 flex-1">
                   <span className="text-[9px] uppercase tracking-widest font-mono text-primary font-bold">

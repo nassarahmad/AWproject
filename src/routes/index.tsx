@@ -32,30 +32,35 @@ function Home() {
 
   return (
     <>
-      <section className="relative w-full h-[90vh] overflow-hidden flex items-end pb-20 px-8 md:px-16">
+      <section className="relative w-full min-h-[80vh] md:min-h-[85vh] lg:h-[90vh] overflow-hidden flex items-end pb-16 md:pb-20 px-6 sm:px-8 md:px-16 text-white">
         <div className="absolute inset-0 z-0">
-          <img src={heroModel} alt="Hero Model" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/10 to-transparent" />
+          <img
+            src={heroModel || undefined}
+            alt="AimoWear Hero Model"
+            className="w-full h-full object-cover object-top md:object-[center_15%] transition-all duration-700 select-none"
+          />
+          {/* Subtle dark gradient overlay to preserve 100% image clarity, contrast, and facial features in both Light & Dark modes */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/15 to-transparent rtl:bg-gradient-to-l" />
         </div>
         <div className="relative z-10 max-w-4xl reveal-up" style={{ animationDelay: "0.2s" }}>
-          <h1 className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.85] italic mb-6">
+          <h1 className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.85] italic mb-6 text-white drop-shadow-sm">
             {t("hero.title.1")} <br />
             {t("hero.title.2")}
           </h1>
-          <p className="max-w-md text-base md:text-lg text-muted-foreground mb-8 font-light leading-relaxed">
+          <p className="max-w-md text-base md:text-lg text-white/85 mb-8 font-light leading-relaxed drop-shadow-sm">
             {t("hero.subtitle")}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
               to="/shop"
-              className="bg-primary text-white px-8 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:brightness-110 transition-all"
+              className="bg-white text-black px-8 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white/90 transition-all shadow-md"
             >
               {t("hero.cta.shop")}
             </Link>
             <Link
               to="/custom"
-              className="border border-white/20 px-8 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white hover:text-background transition-all"
+              className="border border-white/40 text-white px-8 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white hover:text-black transition-all backdrop-blur-sm"
             >
               {t("hero.cta.design")}
             </Link>
@@ -220,7 +225,7 @@ function Home() {
             data-reveal-delay={`${i * 120}ms`}
           >
             <img
-              src={c.img}
+              src={c.img || undefined}
               alt={c.name.en}
               width={1600}
               height={600}

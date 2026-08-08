@@ -14,7 +14,7 @@ export function Nav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [user, setUser] = useState(() => getSessionUser());
+  const [user, setUser] = useState<ReturnType<typeof getSessionUser>>(null);
 
   useEffect(() => {
     setUser(getSessionUser());

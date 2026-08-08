@@ -417,7 +417,7 @@ export function OrderHistoryDashboard() {
                       >
                         <div className="w-16 h-20 bg-surface border border-border/40 overflow-hidden shrink-0">
                           <img
-                            src={item.image}
+                            src={item.image || undefined}
                             alt={item.name}
                             className="w-full h-full object-cover"
                           />

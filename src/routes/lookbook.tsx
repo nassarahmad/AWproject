@@ -101,7 +101,7 @@ export function LookbookPage() {
                 }`}
               >
                 <img
-                  src={item.image}
+                  src={item.image || undefined}
                   alt={item.title}
                   className="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover:scale-105"
                 />

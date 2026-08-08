@@ -173,7 +173,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                   }}
                 >
                   <img
-                    src={images[activeImageIndex] || product.image}
+                    src={images[activeImageIndex] || product.image || undefined}
                     alt={name}
                     style={{
                       transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
@@ -245,7 +245,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         }`}
                       >
                         <img
-                          src={img}
+                          src={img || undefined}
                           alt={`Preview ${idx + 1}`}
                           className="w-full h-full object-cover"
                         />

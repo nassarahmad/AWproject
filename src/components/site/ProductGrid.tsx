@@ -290,7 +290,7 @@ export function ProductGrid({
                 <div className="relative aspect-[3/4] bg-surface border border-border/20 overflow-hidden">
                   {/* Primary Product Image */}
                   <img
-                    src={p.image}
+                    src={p.image || undefined}
                     alt={p.name[lang] || p.name.en}
                     width={800}
                     height={1000}
@@ -307,7 +307,7 @@ export function ProductGrid({
                   {/* Secondary Lifestyle Image Swap on Hover */}
                   {secondaryImg && (
                     <img
-                      src={secondaryImg}
+                      src={secondaryImg || undefined}
                       alt={`${p.name[lang] || p.name.en} - Lifestyle`}
                       width={800}
                       height={1000}

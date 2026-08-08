@@ -258,9 +258,9 @@ export function CustomStudio() {
                     height: "38%",
                   }}
                 >
-                  {uploadedArtwork && (
+                  {Boolean(uploadedArtwork) && (
                     <img
-                      src={uploadedArtwork}
+                      src={uploadedArtwork || undefined}
                       alt="Uploaded artwork"
                       className="max-w-full max-h-[75%] object-contain"
                     />
@@ -352,7 +352,7 @@ export function CustomStudio() {
                   <div className="flex items-center justify-between gap-3 border border-border p-2 bg-background">
                     <div className="flex items-center gap-3">
                       <img
-                        src={ownProductPhoto}
+                        src={ownProductPhoto || undefined}
                         alt="Product"
                         className="w-12 h-12 object-cover border border-border"
                       />
@@ -418,7 +418,7 @@ export function CustomStudio() {
               {uploadedArtwork ? (
                 <div className="flex items-center gap-3 bg-surface border border-border p-3">
                   <img
-                    src={uploadedArtwork}
+                    src={uploadedArtwork || undefined}
                     alt="preview"
                     className="h-12 w-12 object-cover border border-border"
                   />

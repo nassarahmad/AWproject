@@ -39,10 +39,14 @@ function CartPage() {
               {items.map((item) => (
                 <div key={item.id} className="flex gap-4 md:gap-6 border-b border-border pb-6">
                   <div className="w-24 md:w-32 aspect-[3/4] bg-surface shrink-0 relative">
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                    {item.custom?.imageDataUrl && (
+                    <img
+                      src={item.image || undefined}
+                      alt={item.name}
+                      className="w-full h-full object-cover"
+                    />
+                    {Boolean(item.custom?.imageDataUrl) && (
                       <img
-                        src={item.custom.imageDataUrl}
+                        src={item.custom?.imageDataUrl || undefined}
                         alt="art"
                         className="absolute top-1/3 left-1/2 -translate-x-1/2 max-w-[40%]"
                       />

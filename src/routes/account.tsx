@@ -197,10 +197,14 @@ function Account() {
                   className="aspect-[3/4] bg-surface border border-border p-4 flex flex-col"
                 >
                   <div className="flex-1 relative">
-                    <img src={d.image} alt="custom" className="w-full h-full object-contain" />
-                    {d.custom?.imageDataUrl && (
+                    <img
+                      src={d.image || undefined}
+                      alt="custom"
+                      className="w-full h-full object-contain"
+                    />
+                    {Boolean(d.custom?.imageDataUrl) && (
                       <img
-                        src={d.custom.imageDataUrl}
+                        src={d.custom?.imageDataUrl || undefined}
                         alt="art"
                         className="absolute top-1/3 left-1/2 -translate-x-1/2 max-w-[40%]"
                       />

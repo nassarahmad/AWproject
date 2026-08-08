@@ -292,7 +292,7 @@ export function LiveChat() {
                     <div className="mt-3 pt-3 border-t border-border/60 bg-background/80 p-2.5 rounded-xs space-y-2">
                       <div className="flex gap-2">
                         <img
-                          src={m.productCard.image}
+                          src={m.productCard.image || undefined}
                           alt={m.productCard.nameEn}
                           className="w-12 h-12 object-cover rounded-xs border border-border"
                         />
