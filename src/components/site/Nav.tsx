@@ -53,13 +53,13 @@ export function Nav() {
               <Link to="/custom" className={linkClass("/custom")}>
                 {t("nav.custom")}
               </Link>
-              <Link to="/shop" search={{ c: "outer" } as never} className={linkClass("/lookbook")}>
+              <Link to="/lookbook" className={linkClass("/lookbook")}>
                 {t("nav.lookbook")}
               </Link>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 md:gap-5">
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-5">
             {/* Search Trigger Button */}
             <button
               type="button"
@@ -122,25 +122,44 @@ export function Nav() {
         </div>
 
         {open && (
-          <div className="md:hidden border-t border-border/50 px-6 py-4 flex flex-col gap-4 text-xs uppercase tracking-[0.2em] font-medium bg-background">
+          <div className="md:hidden border-t border-border/50 px-6 py-5 flex flex-col gap-4 text-xs uppercase tracking-[0.2em] font-medium bg-background/95 backdrop-blur-md">
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 setSearchOpen(true);
               }}
-              className="flex items-center gap-2 text-left text-primary font-bold"
+              className="flex items-center gap-2.5 text-left rtl:text-right text-primary font-bold py-1"
             >
               <Search className="h-4 w-4" />
               <span>Search Catalog</span>
             </button>
-            <Link to="/shop" onClick={() => setOpen(false)}>
+            <Link
+              to="/shop"
+              onClick={() => setOpen(false)}
+              className="py-1 hover:text-primary transition-colors"
+            >
               {t("nav.shop")}
             </Link>
-            <Link to="/custom" onClick={() => setOpen(false)}>
+            <Link
+              to="/custom"
+              onClick={() => setOpen(false)}
+              className="py-1 hover:text-primary transition-colors"
+            >
               {t("nav.custom")}
             </Link>
-            <Link to="/account" onClick={() => setOpen(false)}>
+            <Link
+              to="/lookbook"
+              onClick={() => setOpen(false)}
+              className="py-1 hover:text-primary transition-colors"
+            >
+              {t("nav.lookbook")}
+            </Link>
+            <Link
+              to="/account"
+              onClick={() => setOpen(false)}
+              className="py-1 hover:text-primary transition-colors"
+            >
               {t("nav.account")}
             </Link>
             <a
@@ -148,13 +167,17 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 text-[#e1306c] font-bold"
+              className="flex items-center gap-2 text-[#e1306c] font-bold py-1"
             >
               <Instagram className="h-4 w-4" />
               <span>Instagram @aimowear</span>
             </a>
             {user?.role === "admin" && (
-              <Link to="/admin" onClick={() => setOpen(false)} className="text-primary font-bold">
+              <Link
+                to="/admin"
+                onClick={() => setOpen(false)}
+                className="text-primary font-bold py-1"
+              >
                 Admin Dashboard
               </Link>
             )}

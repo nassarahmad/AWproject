@@ -10,10 +10,10 @@ export function Footer() {
   const { t, lang } = useI18n();
 
   return (
-    <footer className="w-full pt-20 pb-12 px-8 border-t border-border bg-surface/30">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+    <footer className="w-full pt-16 sm:pt-20 pb-12 px-4 sm:px-8 border-t border-border bg-surface/30">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12 sm:mb-16">
         {/* Column 1 & 2: Brand Manifesto & Instagram */}
-        <div className="col-span-2 space-y-5">
+        <div className="sm:col-span-2 space-y-5">
           <div className="font-display text-4xl italic">AimoWear</div>
           <p className="text-xs text-muted-foreground max-w-[340px] leading-relaxed uppercase tracking-tighter">
             {lang === "ar"

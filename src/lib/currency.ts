@@ -94,6 +94,7 @@ export function convertUsdToLocal(amount: number): number {
 interface CurrencyContextValue {
   currency: CurrencyInfo;
   formatCurrency: (amountUsd: number) => string;
+  formatPrice: (amount: number) => string;
   convertUsdToLocal: (amountUsd: number) => number;
 }
 
@@ -106,22 +107,24 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     setCurrency(getCurrencyFromLocale());
   }, []);
 
-  const value = useMemo(
-    () => ({
+  const value = useMemo(() => {
+    const formatter = (amount: number) => {
+      const formattedLocale = currency.locale.startsWith("ar") ? "ar-JO" : "en-JO";
+      return new Intl.NumberFormat(formattedLocale, {
+        style: "currency",
+        currency: "JOD",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      }).format(amount);
+    };
+
+    return {
       currency,
-      formatCurrency: (amount: number) => {
-        const formattedLocale = currency.locale.startsWith("ar") ? "ar-JO" : "en-JO";
-        return new Intl.NumberFormat(formattedLocale, {
-          style: "currency",
-          currency: "JOD",
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 2,
-        }).format(amount);
-      },
+      formatCurrency: formatter,
+      formatPrice: formatter,
       convertUsdToLocal: (amount: number) => amount,
-    }),
-    [currency],
-  );
+    };
+  }, [currency]);
 
   return createElement(CurrencyContext.Provider, { value }, children);
 }
@@ -131,3 +134,5 @@ export function useCurrency() {
   if (!context) throw new Error("useCurrency must be used within CurrencyProvider");
   return context;
 }
+
+export const formatPrice = formatCurrency;

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProductGrid } from "@/components/site/ProductGrid";
+import { HeroShowcase } from "@/components/site/HeroShowcase";
 import { PRODUCTS } from "@/lib/products";
 import { useI18n } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";
@@ -17,7 +18,6 @@ import {
 import { BASE_TSHIRT_PRICE, PRINT_SIZE_TIERS } from "@/lib/customPricing";
 import { INSTAGRAM_URL } from "@/components/site/Footer";
 
-const heroModel = "/images/hero_model_aimowear.jpg";
 const catTees = "/images/garment_rack_tees.jpg";
 const catHoodies = "/images/hoodie_halo_model.jpg";
 const catOuter = "/images/hero_model_coat.jpg";
@@ -44,56 +44,8 @@ function Home() {
 
   return (
     <>
-      {/* Hero Banner */}
-      <section className="relative w-full min-h-[80vh] md:min-h-[85vh] lg:h-[90vh] overflow-hidden flex items-end pb-16 md:pb-20 px-6 sm:px-8 md:px-16 text-white">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroModel}
-            alt="AimoWear Hero Model"
-            referrerPolicy="no-referrer"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "/images/hero_model_aimowear.jpg";
-            }}
-            className="w-full h-full object-cover object-top md:object-[center_15%] transition-all duration-700 select-none"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/20 to-transparent rtl:bg-gradient-to-l" />
-        </div>
-        <div className="relative z-10 max-w-4xl reveal-up" style={{ animationDelay: "0.2s" }}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/30 border border-primary/40 text-primary-foreground text-xs uppercase tracking-widest font-bold mb-4 backdrop-blur-xs">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>
-              {lang === "ar" ? "براند AimoWear الأردني للأزياء" : "AimoWear Jordan Atelier"}
-            </span>
-          </div>
-          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.9] italic mb-6 text-white drop-shadow-sm">
-            {t("hero.title.1")} <br />
-            {t("hero.title.2")}
-          </h1>
-          <p className="max-w-xl text-base md:text-lg text-white/90 mb-8 font-light leading-relaxed drop-shadow-sm">
-            {lang === "ar"
-              ? "تيشرتات قطنية فاخرة بسعر أساسي ٥ دنانير لجميع المقاسات، مع استوديو طباعة تفاعلي فوري وتوصيل سريع لكافة المحافظات."
-              : "Signature heavyweight tees at 5 JOD flat for all sizes, with real-time custom print tiers and fast delivery throughout Jordan."}
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              to="/custom"
-              className="bg-primary text-white px-8 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:brightness-110 transition-all shadow-lg flex items-center gap-2"
-            >
-              <Palette className="h-4 w-4" />
-              <span>
-                {lang === "ar" ? "ابدأ تصميم تيشيرتك (استوديو التخصيص)" : "Design Custom Tee"}
-              </span>
-            </Link>
-            <Link
-              to="/shop"
-              className="border border-white/50 text-white px-8 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white hover:text-black transition-all backdrop-blur-sm"
-            >
-              {t("hero.cta.shop")}
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 6-Second Dynamic Animated Hero Showcase */}
+      <HeroShowcase />
 
       {/* Editorial Marquee */}
       <div className="border-y border-border overflow-hidden py-5 bg-surface/60">
