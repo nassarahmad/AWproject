@@ -227,27 +227,49 @@ function OrderPage() {
       <div className="space-y-4 mb-8">
         {order.items.map((item) => (
           <div key={item.id} className="flex gap-4 border-b border-border pb-4">
-            <div className="w-16 h-20 bg-surface shrink-0">
+            <div className="w-16 h-20 bg-surface shrink-0 border border-border/60">
               <img
-                src={item.image || undefined}
+                src={item.image || "/images/garment_rack_tees.jpg"}
                 alt={item.name}
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                }}
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="flex-1">
-              <p className="text-sm">{item.name}</p>
+              <p className="text-sm font-medium">{item.name}</p>
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
                 Size {item.size} · Qty {item.quantity}
+                {item.custom?.position && ` · ${item.custom.position}`}
+                {item.custom?.text && ` · "${item.custom.text}"`}
               </p>
             </div>
-            <p className="text-primary">{formatCurrency(item.price * item.quantity)}</p>
+            <p className="text-primary font-mono font-semibold">
+              {formatCurrency(item.price * item.quantity)}
+            </p>
           </div>
         ))}
       </div>
 
+      {/* Breakdown Math */}
+      <div className="space-y-2 text-sm border-t border-border pt-4 mb-6">
+        <div className="flex justify-between text-muted-foreground">
+          <span>{t("cart.subtotal")}</span>
+          <span className="font-mono text-foreground">{formatCurrency(order.subtotal)}</span>
+        </div>
+        <div className="flex justify-between text-muted-foreground">
+          <span>{t("cart.shipping")}</span>
+          <span className="font-mono text-foreground">+{formatCurrency(order.shipping)}</span>
+        </div>
+      </div>
+
       <div className="flex justify-between border-t border-border pt-6 text-lg">
-        <span>{t("cart.total")}</span>
-        <span className="text-primary text-2xl">{formatCurrency(order.total)}</span>
+        <span className="font-bold">{t("cart.total")}</span>
+        <span className="text-primary text-2xl font-bold font-mono">
+          {formatCurrency(order.total)}
+        </span>
       </div>
 
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">

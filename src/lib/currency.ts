@@ -14,56 +14,56 @@ export type CurrencyInfo = {
   rate: number;
 };
 
-const DEFAULT_CURRENCY: CurrencyInfo = { code: "USD", locale: "en-US", rate: 1 };
+const DEFAULT_CURRENCY: CurrencyInfo = { code: "JOD", locale: "ar-JO", rate: 1 };
 
 const REGION_CURRENCY_MAP: Record<string, CurrencyInfo> = {
-  US: { code: "USD", locale: "en-US", rate: 1 },
-  CA: { code: "CAD", locale: "en-CA", rate: 1.35 },
-  GB: { code: "GBP", locale: "en-GB", rate: 0.81 },
-  IE: { code: "EUR", locale: "en-IE", rate: 0.92 },
-  FR: { code: "EUR", locale: "fr-FR", rate: 0.92 },
-  DE: { code: "EUR", locale: "de-DE", rate: 0.92 },
-  ES: { code: "EUR", locale: "es-ES", rate: 0.92 },
-  IT: { code: "EUR", locale: "it-IT", rate: 0.92 },
-  NL: { code: "EUR", locale: "nl-NL", rate: 0.92 },
-  SE: { code: "SEK", locale: "sv-SE", rate: 10.3 },
-  NO: { code: "NOK", locale: "nb-NO", rate: 11.1 },
-  DK: { code: "DKK", locale: "da-DK", rate: 6.8 },
-  CH: { code: "CHF", locale: "de-CH", rate: 0.92 },
-  AU: { code: "AUD", locale: "en-AU", rate: 1.5 },
-  NZ: { code: "NZD", locale: "en-NZ", rate: 1.65 },
-  JP: { code: "JPY", locale: "ja-JP", rate: 148 },
-  CN: { code: "CNY", locale: "zh-CN", rate: 7.25 },
-  IN: { code: "INR", locale: "hi-IN", rate: 83 },
-  AE: { code: "AED", locale: "ar-AE", rate: 3.67 },
-  SA: { code: "SAR", locale: "ar-SA", rate: 3.75 },
-  JO: { code: "JOD", locale: "ar-JO", rate: 0.71 },
-  KW: { code: "KWD", locale: "ar-KW", rate: 0.31 },
-  QA: { code: "QAR", locale: "ar-QA", rate: 3.65 },
-  EG: { code: "EGP", locale: "ar-EG", rate: 31 },
-  TR: { code: "TRY", locale: "tr-TR", rate: 34 },
-  BR: { code: "BRL", locale: "pt-BR", rate: 5.1 },
-  MX: { code: "MXN", locale: "es-MX", rate: 17.1 },
-  AR: { code: "ARS", locale: "es-AR", rate: 350 },
-  RU: { code: "RUB", locale: "ru-RU", rate: 98 },
+  JO: { code: "JOD", locale: "ar-JO", rate: 1 },
+  US: { code: "JOD", locale: "en-JO", rate: 1 },
+  CA: { code: "JOD", locale: "en-JO", rate: 1 },
+  GB: { code: "JOD", locale: "en-JO", rate: 1 },
+  IE: { code: "JOD", locale: "en-JO", rate: 1 },
+  FR: { code: "JOD", locale: "fr-JO", rate: 1 },
+  DE: { code: "JOD", locale: "de-JO", rate: 1 },
+  ES: { code: "JOD", locale: "es-JO", rate: 1 },
+  IT: { code: "JOD", locale: "it-JO", rate: 1 },
+  NL: { code: "JOD", locale: "nl-JO", rate: 1 },
+  SE: { code: "JOD", locale: "sv-JO", rate: 1 },
+  NO: { code: "JOD", locale: "nb-JO", rate: 1 },
+  DK: { code: "JOD", locale: "da-JO", rate: 1 },
+  CH: { code: "JOD", locale: "de-JO", rate: 1 },
+  AU: { code: "JOD", locale: "en-JO", rate: 1 },
+  NZ: { code: "JOD", locale: "en-JO", rate: 1 },
+  JP: { code: "JOD", locale: "ja-JO", rate: 1 },
+  CN: { code: "JOD", locale: "zh-JO", rate: 1 },
+  IN: { code: "JOD", locale: "hi-JO", rate: 1 },
+  AE: { code: "JOD", locale: "ar-JO", rate: 1 },
+  SA: { code: "JOD", locale: "ar-JO", rate: 1 },
+  KW: { code: "JOD", locale: "ar-JO", rate: 1 },
+  QA: { code: "JOD", locale: "ar-JO", rate: 1 },
+  EG: { code: "JOD", locale: "ar-JO", rate: 1 },
+  TR: { code: "JOD", locale: "tr-JO", rate: 1 },
+  BR: { code: "JOD", locale: "pt-JO", rate: 1 },
+  MX: { code: "JOD", locale: "es-JO", rate: 1 },
+  AR: { code: "JOD", locale: "es-JO", rate: 1 },
+  RU: { code: "JOD", locale: "ru-JO", rate: 1 },
 };
 
 const LANGUAGE_CURRENCY_MAP: Record<string, CurrencyInfo> = {
-  en: { code: "USD", locale: "en-US", rate: 1 },
-  ar: { code: "USD", locale: "en-US", rate: 1 },
-  fr: { code: "EUR", locale: "fr-FR", rate: 0.92 },
-  de: { code: "EUR", locale: "de-DE", rate: 0.92 },
-  es: { code: "EUR", locale: "es-ES", rate: 0.92 },
-  pt: { code: "EUR", locale: "pt-PT", rate: 0.92 },
-  ja: { code: "JPY", locale: "ja-JP", rate: 148 },
-  zh: { code: "CNY", locale: "zh-CN", rate: 7.25 },
+  ar: { code: "JOD", locale: "ar-JO", rate: 1 },
+  en: { code: "JOD", locale: "en-JO", rate: 1 },
+  fr: { code: "JOD", locale: "fr-JO", rate: 1 },
+  de: { code: "JOD", locale: "de-JO", rate: 1 },
+  es: { code: "JOD", locale: "es-JO", rate: 1 },
+  pt: { code: "JOD", locale: "pt-JO", rate: 1 },
+  ja: { code: "JOD", locale: "ja-JO", rate: 1 },
+  zh: { code: "JOD", locale: "zh-JO", rate: 1 },
 };
 
 export function getCurrencyFromLocale(locale?: string): CurrencyInfo {
   const effectiveLocale = (
     locale ||
-    (typeof navigator !== "undefined" ? navigator.language : "en-US") ||
-    "en-US"
+    (typeof navigator !== "undefined" ? navigator.language : "ar-JO") ||
+    "ar-JO"
   )
     .replace("_", "-")
     .toLowerCase();
@@ -74,19 +74,21 @@ export function getCurrencyFromLocale(locale?: string): CurrencyInfo {
   return REGION_CURRENCY_MAP[region] ?? LANGUAGE_CURRENCY_MAP[language] ?? DEFAULT_CURRENCY;
 }
 
-export function formatCurrency(amountUsd: number, locale?: string): string {
+export function formatCurrency(amount: number, locale?: string): string {
   const currency = getCurrencyFromLocale(locale);
-  const convertedAmount = amountUsd * currency.rate;
-  return new Intl.NumberFormat(currency.locale, {
+  const formattedLocale = currency.locale.startsWith("ar") ? "ar-JO" : "en-JO";
+
+  // Use Intl.NumberFormat for standard JOD presentation
+  return new Intl.NumberFormat(formattedLocale, {
     style: "currency",
-    currency: currency.code,
+    currency: "JOD",
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(convertedAmount);
+  }).format(amount);
 }
 
-export function convertUsdToLocal(amountUsd: number, locale?: string): number {
-  return amountUsd * getCurrencyFromLocale(locale).rate;
+export function convertUsdToLocal(amount: number): number {
+  return amount;
 }
 
 interface CurrencyContextValue {
@@ -107,16 +109,16 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       currency,
-      formatCurrency: (amountUsd: number) => {
-        const convertedAmount = amountUsd * currency.rate;
-        return new Intl.NumberFormat(currency.locale, {
+      formatCurrency: (amount: number) => {
+        const formattedLocale = currency.locale.startsWith("ar") ? "ar-JO" : "en-JO";
+        return new Intl.NumberFormat(formattedLocale, {
           style: "currency",
-          currency: currency.code,
+          currency: "JOD",
           minimumFractionDigits: 0,
           maximumFractionDigits: 2,
-        }).format(convertedAmount);
+        }).format(amount);
       },
-      convertUsdToLocal: (amountUsd: number) => amountUsd * currency.rate,
+      convertUsdToLocal: (amount: number) => amount,
     }),
     [currency],
   );

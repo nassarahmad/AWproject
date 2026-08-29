@@ -2,6 +2,14 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { PRODUCTS } from "./products";
 import { formatCurrency } from "./currency";
 import { shouldNotify, type NotifKind } from "./notifications";
+import {
+  getDeliveryFeeByCity,
+  type CustomType,
+  type PrintSizeTier,
+  type PlacementSide,
+  BASE_TSHIRT_PRICE,
+  PRINT_SIZE_TIERS,
+} from "./customPricing";
 
 export type PaymentMethod = "cod" | "bank";
 
@@ -10,12 +18,16 @@ export interface CartItem {
   productId: string;
   name: string;
   image: string;
-  price: number;
+  price: number; // Total unit price (base + printExtra)
+  basePrice?: number; // Base T-shirt price (5 JOD)
+  printExtra?: number; // Added cost for print (+1, +3, +5 JOD)
   size: string;
   quantity: number;
   custom?: {
+    customType?: CustomType;
+    printTier?: PrintSizeTier;
     baseColor: string;
-    position: "front" | "back" | "sleeve";
+    position: PlacementSide | "sleeve";
     text?: string;
     textColor?: string;
     imageDataUrl?: string;
@@ -268,7 +280,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const count = useMemo(() => items.reduce((a, b) => a + b.quantity, 0), [items]);
 
   const placeOrder: CartCtx["placeOrder"] = (address, paymentMethod) => {
-    const shipping = subtotal > 150 ? 0 : 15;
+    const shipping = getDeliveryFeeByCity(address.city);
     const order: Order = {
       id: "AW-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
       createdAt: Date.now(),

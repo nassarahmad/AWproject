@@ -3,7 +3,7 @@ import type { Order } from "@/lib/cart";
 const tee = "/images/garment_rack_tees.jpg";
 const hoodie = "/images/hoodie_halo_model.jpg";
 const sweat = "/images/burgundy_hoodie_texture.jpg";
-const pant = "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=800&q=80";
+const pant = "/images/pant_utility.jpg";
 
 export const MOCK_PAST_ORDERS: Order[] = [
   {

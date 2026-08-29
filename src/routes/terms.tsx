@@ -70,8 +70,7 @@ export function TermsPage() {
           </h3>
           <p>
             All custom garments undergo individual quality inspections prior to dispatch from Amman.
-            Prices are calculated in USD, JOD, EUR, or GBP according to real-time currency
-            converters.
+            Prices are calculated in Jordanian Dinar (JOD) across the entire store.
           </p>
         </section>
 

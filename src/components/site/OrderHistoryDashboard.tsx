@@ -417,8 +417,12 @@ export function OrderHistoryDashboard() {
                       >
                         <div className="w-16 h-20 bg-surface border border-border/40 overflow-hidden shrink-0">
                           <img
-                            src={item.image || undefined}
+                            src={item.image || "/images/garment_rack_tees.jpg"}
                             alt={item.name}
+                            referrerPolicy="no-referrer"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                            }}
                             className="w-full h-full object-cover"
                           />
                         </div>

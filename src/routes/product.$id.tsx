@@ -225,8 +225,12 @@ function ProductPage() {
           }}
         >
           <img
-            src={product.image || undefined}
+            src={product.image || "/images/garment_rack_tees.jpg"}
             alt={product.name.en}
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+            }}
             style={{
               transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
               transform: isZoomed ? "scale(2.6)" : "scale(1)",

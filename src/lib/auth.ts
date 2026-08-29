@@ -28,7 +28,7 @@ const ADMIN_PASSWORD = "AimoWear2026$";
 
 function readUsers(): StoredUser[] {
   try {
-    if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
+    if (typeof localStorage !== "undefined") {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
     }
@@ -40,7 +40,7 @@ function readUsers(): StoredUser[] {
 
 function writeUsers(users: StoredUser[]) {
   try {
-    if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
+    if (typeof localStorage !== "undefined") {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
     }
   } catch (e) {
@@ -125,7 +125,7 @@ export function loginUser(input: LoginInput): AuthUser | null {
 
 export function getSessionUser(): AuthUser | null {
   try {
-    if (typeof window !== "undefined" && typeof sessionStorage !== "undefined") {
+    if (typeof sessionStorage !== "undefined") {
       const raw = sessionStorage.getItem(SESSION_KEY);
       return raw ? JSON.parse(raw) : null;
     }
@@ -141,7 +141,7 @@ export function isLoggedIn(): boolean {
 
 export function persistSession(user: AuthUser | null) {
   try {
-    if (typeof window !== "undefined" && typeof sessionStorage !== "undefined") {
+    if (typeof sessionStorage !== "undefined") {
       if (!user) {
         sessionStorage.removeItem(SESSION_KEY);
         return;

@@ -198,14 +198,19 @@ function Account() {
                 >
                   <div className="flex-1 relative">
                     <img
-                      src={d.image || undefined}
+                      src={d.image || "/images/garment_rack_tees.jpg"}
                       alt="custom"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                      }}
                       className="w-full h-full object-contain"
                     />
                     {Boolean(d.custom?.imageDataUrl) && (
                       <img
                         src={d.custom?.imageDataUrl || undefined}
                         alt="art"
+                        referrerPolicy="no-referrer"
                         className="absolute top-1/3 left-1/2 -translate-x-1/2 max-w-[40%]"
                       />
                     )}

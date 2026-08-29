@@ -173,8 +173,14 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                   }}
                 >
                   <img
-                    src={images[activeImageIndex] || product.image || undefined}
+                    src={
+                      images[activeImageIndex] || product.image || "/images/garment_rack_tees.jpg"
+                    }
                     alt={name}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                    }}
                     style={{
                       transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
                       transform: isZoomed ? "scale(2.6)" : "scale(1)",
@@ -245,8 +251,12 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         }`}
                       >
                         <img
-                          src={img || undefined}
+                          src={img || "/images/garment_rack_tees.jpg"}
                           alt={`Preview ${idx + 1}`}
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                          }}
                           className="w-full h-full object-cover"
                         />
                       </button>

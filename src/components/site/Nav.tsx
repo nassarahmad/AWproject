@@ -2,11 +2,14 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
 import { getSessionUser } from "@/lib/auth";
-import { ShoppingBag, User, Menu, X, ShieldAlert, Search } from "lucide-react";
+import { ShoppingBag, User, Menu, X, ShieldAlert, Search, Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
 import { SearchOverlay } from "@/components/site/SearchOverlay";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+
+const INSTAGRAM_URL =
+  "https://www.instagram.com/aimowear?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==";
 
 export function Nav() {
   const { lang, setLang, t } = useI18n();
@@ -74,6 +77,18 @@ export function Nav() {
             <LanguageSwitcher />
             <ThemeToggle />
 
+            {/* Instagram Link */}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-[#e1306c] hover:bg-surface border border-transparent hover:border-border transition-colors rounded-xs"
+              aria-label="AimoWear Instagram @aimowear"
+              title="Instagram @aimowear"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+
             {user?.role === "admin" && (
               <Link
                 to="/admin"
@@ -128,6 +143,16 @@ export function Nav() {
             <Link to="/account" onClick={() => setOpen(false)}>
               {t("nav.account")}
             </Link>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 text-[#e1306c] font-bold"
+            >
+              <Instagram className="h-4 w-4" />
+              <span>Instagram @aimowear</span>
+            </a>
             {user?.role === "admin" && (
               <Link to="/admin" onClick={() => setOpen(false)} className="text-primary font-bold">
                 Admin Dashboard

@@ -23,7 +23,7 @@ export function generateProductSchema(product: {
     offers: {
       "@type": "Offer",
       price: product.price,
-      priceCurrency: "USD",
+      priceCurrency: "JOD",
     },
   };
 }

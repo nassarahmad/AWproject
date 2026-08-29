@@ -173,8 +173,12 @@ export function RestockModal({ product, selectedSize, isOpen, onClose }: Restock
               <div className="flex gap-3.5 p-3 bg-background/70 border border-border/40 rounded-xs items-center">
                 <div className="w-16 aspect-[3/4] bg-surface overflow-hidden shrink-0 border border-border/30 rounded-xs">
                   <img
-                    src={product.image || undefined}
+                    src={product.image || "/images/garment_rack_tees.jpg"}
                     alt={name}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                    }}
                     className="w-full h-full object-cover"
                   />
                 </div>

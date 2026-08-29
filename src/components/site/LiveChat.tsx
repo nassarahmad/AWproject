@@ -124,6 +124,16 @@ export function LiveChat() {
 • الشحن داخل الأردن: خلال 24-48 ساعة.
 • الشحن لدول الخليج والعالم: خلال 3-5 أيام عمل مع خدمة التتبع المباشر.`;
         } else if (
+          lower.includes("انستغرام") ||
+          lower.includes("انستا") ||
+          lower.includes("instagram") ||
+          lower.includes("تواصل") ||
+          lower.includes("حساب")
+        ) {
+          responseText = `📸 **حسابنا الرسمي على إنستغرام**:
+• تابعنا على **@aimowear** لرؤية أحدث التشكيلات والكواليس والتصاميم المخصصة:
+https://www.instagram.com/aimowear`;
+        } else if (
           lower.includes("إرجاع") ||
           lower.includes("استبدال") ||
           lower.includes("return")
@@ -292,8 +302,12 @@ export function LiveChat() {
                     <div className="mt-3 pt-3 border-t border-border/60 bg-background/80 p-2.5 rounded-xs space-y-2">
                       <div className="flex gap-2">
                         <img
-                          src={m.productCard.image || undefined}
+                          src={m.productCard.image || "/images/garment_rack_tees.jpg"}
                           alt={m.productCard.nameEn}
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = "/images/garment_rack_tees.jpg";
+                          }}
                           className="w-12 h-12 object-cover rounded-xs border border-border"
                         />
                         <div className="flex-1 min-w-0">

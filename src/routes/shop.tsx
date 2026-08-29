@@ -40,8 +40,10 @@ function Shop() {
   const filterOptions: CategoryOption[] = useMemo(() => {
     const raw: { key: Category | "all"; label: string }[] = [
       { key: "all", label: t("shop.filter.all") },
-      { key: "tees", label: t("shop.filter.tees") },
-      { key: "hoodies", label: t("shop.filter.hoodies") },
+      { key: "tees", label: lang === "ar" ? "تيشرتات (٥ د.أ)" : "T-Shirts (5 JOD)" },
+      { key: "polo", label: lang === "ar" ? "بولو (قريباً)" : "Polo (Coming Soon)" },
+      { key: "hoodies", label: lang === "ar" ? "هوديز (قريباً)" : "Hoodies (Coming Soon)" },
+      { key: "sweaters", label: lang === "ar" ? "سويترات" : "Sweaters" },
       { key: "outer", label: t("shop.filter.outer") },
       { key: "pants", label: t("shop.filter.pants") },
       { key: "acc", label: t("shop.filter.acc") },
@@ -58,7 +60,7 @@ function Shop() {
         count,
       };
     });
-  }, [products, t]);
+  }, [products, t, lang]);
 
   // Which sizes exist in current category
   const availableSizes = useMemo(() => {

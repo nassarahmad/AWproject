@@ -417,8 +417,13 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                           {/* Image Thumbnail */}
                           <div className="relative w-20 h-24 bg-background overflow-hidden shrink-0 border border-border/40">
                             <img
-                              src={p.image || undefined}
+                              src={p.image || "/images/garment_rack_tees.jpg"}
                               alt={title}
+                              referrerPolicy="no-referrer"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src =
+                                  "/images/garment_rack_tees.jpg";
+                              }}
                               className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
                                 outOfStock ? "grayscale-[40%] opacity-80" : ""
                               }`}

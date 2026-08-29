@@ -17,12 +17,12 @@ import type { Product } from "@/lib/products";
 const tee = "/images/garment_rack_tees.jpg";
 const hoodie = "/images/hoodie_halo_model.jpg";
 const sweat = "/images/burgundy_hoodie_texture.jpg";
-const pant = "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=800&q=80";
-const cap = "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80";
+const pant = "/images/pant_utility.jpg";
+const cap = "/images/cap_icon.jpg";
 const catTees = "/images/garment_rack_tees.jpg";
 const catHoodies = "/images/hoodie_halo_model.jpg";
 const catOuter = "/images/hero_model_coat.jpg";
-const heroModel = "/images/hero_model_coat.jpg";
+const heroModel = "/images/hero_model_aimowear.jpg";
 
 const LUXURY_STREETWEAR_PLACEHOLDERS: Product[] = [
   {
@@ -290,11 +290,15 @@ export function ProductGrid({
                 <div className="relative aspect-[3/4] bg-surface border border-border/20 overflow-hidden">
                   {/* Primary Product Image */}
                   <img
-                    src={p.image || undefined}
+                    src={p.image || tee}
                     alt={p.name[lang] || p.name.en}
                     width={800}
                     height={1000}
                     loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = tee;
+                    }}
                     className={`w-full h-full object-cover transition-all duration-700 ease-out ${
                       outOfStock ? "grayscale-[40%] opacity-85" : ""
                     } ${
@@ -307,11 +311,15 @@ export function ProductGrid({
                   {/* Secondary Lifestyle Image Swap on Hover */}
                   {secondaryImg && (
                     <img
-                      src={secondaryImg || undefined}
+                      src={secondaryImg || heroModel}
                       alt={`${p.name[lang] || p.name.en} - Lifestyle`}
                       width={800}
                       height={1000}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = heroModel;
+                      }}
                       className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out scale-105 group-hover:scale-100 pointer-events-none"
                     />
                   )}
